@@ -411,7 +411,7 @@ private class BuildMPV: BaseBuild {
         if !(platform == .macos && arch.executable) {
             array.append("-Dcplayer=false")
         }
-        if platform == .macos {
+        if platform == .macos || platform == .ios {
             array.append("-Dswift-flags=-sdk \(platform.isysroot) -target \(platform.deploymentTarget(arch))")
             array.append("-Dcocoa=enabled")
             array.append("-Dcoreaudio=enabled")
